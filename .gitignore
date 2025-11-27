@@ -1,0 +1,14 @@
+# Visual Studio / IDE Files
+.vs/
+*.suo
+*.user
+*.log
+
+# Build / Runtime Files
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Operating System Files
+.DS_Store
+Thumbs.db

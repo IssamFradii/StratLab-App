@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9F72609E-4D3C-4426-A5A8-01B18048C0C3}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>StratlabX</RootNamespace>
+    <AssemblyName>StratlabX</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>StratlabX.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="OxyPlot, Version=2.2.0.0, Culture=neutral, PublicKeyToken=638079a8f0bd61e9, processorArchitecture=MSIL">
+      <HintPath>..\packages\OxyPlot.Core.2.2.0\lib\net462\OxyPlot.dll</HintPath>
+    </Reference>
+    <Reference Include="OxyPlot.WindowsForms, Version=2.2.0.0, Culture=neutral, PublicKeyToken=245eacd6b5d2d338, processorArchitecture=MSIL">
+      <HintPath>..\packages\OxyPlot.WindowsForms.2.2.0\lib\net462\OxyPlot.WindowsForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Analytics\Metrics.cs" />
+    <Compile Include="Analytics\Performance.cs" />
+    <Compile Include="Analytics\Risk.cs" />
+    <Compile Include="App\CashInputForm.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\CashInputForm.Designer.cs">
+      <DependentUpon>CashInputForm.cs</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="App\Form1.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="App\ResultsForm.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="App\ResultsForm.Designer.cs">
+      <DependentUpon>ResultsForm.cs</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Core\Backtest.cs" />
+    <Compile Include="Core\BacktestRunner.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Core\DataLoader.cs" />
+    <Compile Include="Core\MonteCarloValidator.cs" />
+    <Compile Include="Core\Optimizer.cs" />
+    <Compile Include="Core\PairsBacktest.cs">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Core\Portfolio.cs" />
+    <Compile Include="Models\Order.cs" />
+    <Compile Include="Models\PriceBar.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Strategies\MACrossover.cs" />
+    <Compile Include="Strategies\PairsTrading.cs" />
+    <Compile Include="Strategies\Strategy.cs" />
+    <EmbeddedResource Include="App\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include=".Rhistory" />
+    <None Include=".vs\ProjectSettings.json" />
+    <None Include=".vs\slnx.sqlite" />
+    <None Include=".vs\StratlabX.csproj.dtbcache.json" />
+    <None Include=".vs\StratlabX.slnx\FileContentIndex\6be60372-259c-4f04-a79e-3b196053de3a.vsidx" />
+    <None Include=".vs\StratlabX.slnx\FileContentIndex\b16a7d9f-6cf4-40d9-bc59-758b42e6c154.vsidx" />
+    <None Include=".vs\StratlabX.slnx\v18\.wsuo" />
+    <None Include=".vs\StratlabX.slnx\v18\DocumentLayout.json" />
+    <None Include=".vs\StratlabX\config\applicationhost.config" />
+    <None Include=".vs\StratlabX\FileContentIndex\4cb6b19e-d7ea-4409-9589-1ef6c5f16031.vsidx" />
+    <None Include=".vs\StratlabX\FileContentIndex\bd37dec6-f37e-4587-bef4-adeb8d987740.vsidx" />
+    <None Include=".vs\StratlabX\FileContentIndex\f2e40c5b-84e6-4a62-a2b6-3b690ffb4d7e.vsidx" />
+    <None Include=".vs\StratlabX\v17\DocumentLayout.backup.json" />
+    <None Include=".vs\StratlabX\v17\DocumentLayout.json" />
+    <None Include=".vs\StratlabX\v17\fileList.bin" />
+    <None Include=".vs\tasks.vs.json" />
+    <None Include=".vs\VSWorkspaceState.json" />
+    <None Include="DataBase\Commo.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="DataBase\Indices.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="DataBase\Stocks.xlsx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Minecraft.ttf" />
+    <None Include="packages.config" />
+    <None Include="packages\Microsoft.NETFramework.ReferenceAssemblies.1.0.2\.signature.p7s" />
+    <None Include="packages\Microsoft.NETFramework.ReferenceAssemblies.1.0.2\Microsoft.NETFramework.ReferenceAssemblies.1.0.2.nupkg" />
+    <None Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\.signature.p7s" />
+    <None Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets" />
+    <None Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2.nupkg" />
+    <None Include="packages\OxyPlot.Core.2.2.0\.signature.p7s" />
+    <None Include="packages\OxyPlot.Core.2.2.0\OxyPlot.Core.2.2.0.nupkg" />
+    <None Include="packages\OxyPlot.Core.2.2.0\README.md" />
+    <None Include="packages\OxyPlot.WindowsForms.2.2.0\.signature.p7s" />
+    <None Include="packages\OxyPlot.WindowsForms.2.2.0\OxyPlot.WindowsForms.2.2.0.nupkg" />
+    <None Include="packages\OxyPlot.WindowsForms.2.2.0\README.md" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DataBase\Source.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Accessibility.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Accessibility.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\CustomMarshalers.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\CustomMarshalers.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\Microsoft.Win32.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\netstandard.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.AppContext.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Collections.Concurrent.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Collections.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Collections.NonGeneric.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Collections.Specialized.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ComponentModel.Annotations.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ComponentModel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ComponentModel.EventBasedAsync.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ComponentModel.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ComponentModel.TypeConverter.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Console.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Data.Common.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.Contracts.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.Debug.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.FileVersionInfo.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.Process.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.StackTrace.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.TextWriterTraceListener.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.Tools.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Diagnostics.TraceSource.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Drawing.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Dynamic.Runtime.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Globalization.Calendars.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Globalization.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Globalization.Extensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.Compression.ZipFile.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.FileSystem.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.FileSystem.DriveInfo.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.FileSystem.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.FileSystem.Watcher.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.IsolatedStorage.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.MemoryMappedFiles.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.Pipes.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.IO.UnmanagedMemoryStream.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Linq.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Linq.Expressions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Linq.Parallel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Linq.Queryable.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Http.Rtc.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.NameResolution.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.NetworkInformation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Ping.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Requests.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Security.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.Sockets.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.WebHeaderCollection.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.WebSockets.Client.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Net.WebSockets.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ObjectModel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.Emit.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.Emit.ILGeneration.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.Emit.Lightweight.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.Extensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Reflection.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Resources.Reader.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Resources.ResourceManager.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Resources.Writer.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.CompilerServices.VisualC.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Extensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Handles.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.InteropServices.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.InteropServices.RuntimeInformation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.InteropServices.WindowsRuntime.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Numerics.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Serialization.Formatters.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Serialization.Json.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Serialization.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Runtime.Serialization.Xml.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Claims.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Cryptography.Algorithms.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Cryptography.Csp.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Cryptography.Encoding.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Cryptography.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Cryptography.X509Certificates.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.Principal.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Security.SecureString.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ServiceModel.Duplex.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ServiceModel.Http.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ServiceModel.NetTcp.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ServiceModel.Primitives.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ServiceModel.Security.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Text.Encoding.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Text.Encoding.Extensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Text.RegularExpressions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.Overlapped.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.Tasks.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.Tasks.Parallel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.Thread.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.ThreadPool.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Threading.Timer.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.ValueTuple.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.ReaderWriter.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.XDocument.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.XmlDocument.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.XmlSerializer.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.XPath.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Facades\System.Xml.XPath.XDocument.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\ISymWrapper.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\ISymWrapper.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Activities.Build.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Activities.Build.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Conversion.v4.0.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Conversion.v4.0.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Engine.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Engine.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Framework.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Framework.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Tasks.v4.0.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Tasks.v4.0.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Utilities.v4.0.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.Utilities.v4.0.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.Build.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.CSharp.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.CSharp.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.JScript.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.JScript.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.Compatibility.Data.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.Compatibility.Data.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.Compatibility.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.Compatibility.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualBasic.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualC.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualC.STLCLR.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualC.STLCLR.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\Microsoft.VisualC.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\mscorlib.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\mscorlib.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\namespaces.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PermissionSets\FullTrust.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PermissionSets\Internet.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PermissionSets\LocalIntranet.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationBuildTasks.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationBuildTasks.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationCore.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationCore.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Aero.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Aero.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Aero2.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Aero2.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.AeroLite.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.AeroLite.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Classic.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Classic.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Luna.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Luna.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Royale.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.Royale.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\PresentationFramework.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\ReachFramework.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\ReachFramework.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\RedistList\FrameworkList.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\sysglobl.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\sysglobl.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.Core.Presentation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.Core.Presentation.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.DurableInstancing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.DurableInstancing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.Presentation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.Presentation.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Activities.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.AddIn.Contract.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.AddIn.Contract.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.AddIn.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.AddIn.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.Composition.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.Composition.Registration.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.Composition.Registration.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.Composition.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.DataAnnotations.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ComponentModel.DataAnnotations.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Configuration.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Configuration.Install.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Configuration.Install.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Configuration.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Core.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Core.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.DataSetExtensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.DataSetExtensions.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Entity.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Entity.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Entity.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Entity.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Linq.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Linq.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.OracleClient.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.OracleClient.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.Client.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.Client.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.Services.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.SqlXml.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.SqlXml.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Data.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Deployment.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Deployment.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Device.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Device.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Diagnostics.Tracing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Diagnostics.Tracing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.AccountManagement.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.AccountManagement.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.Protocols.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.Protocols.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.DirectoryServices.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Drawing.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Drawing.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Drawing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Drawing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Dynamic.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.EnterpriseServices.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.EnterpriseServices.Thunk.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.EnterpriseServices.Wrapper.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.EnterpriseServices.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.Selectors.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.Selectors.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.Services.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.Services.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IdentityModel.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Compression.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Compression.FileSystem.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Compression.FileSystem.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Compression.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Log.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.IO.Log.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Linq.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Management.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Management.Instrumentation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Management.Instrumentation.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Management.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Messaging.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Messaging.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.Http.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.Http.WebRequest.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.Http.WebRequest.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.Http.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Net.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Numerics.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Numerics.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Printing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Printing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Reflection.Context.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Reflection.Context.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Caching.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Caching.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.DurableInstancing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.DurableInstancing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Remoting.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Remoting.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Serialization.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Serialization.Formatters.Soap.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Serialization.Formatters.Soap.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Runtime.Serialization.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Security.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Security.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Activation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Activation.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Activities.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Activities.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Channels.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Channels.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Discovery.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Discovery.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Routing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Routing.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Web.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.Web.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceModel.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceProcess.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.ServiceProcess.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Speech.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Speech.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Threading.Tasks.Dataflow.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Transactions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Transactions.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Abstractions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.ApplicationServices.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.ApplicationServices.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DataVisualization.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DataVisualization.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DataVisualization.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DynamicData.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DynamicData.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DynamicData.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.DynamicData.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Entity.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Entity.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Entity.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Entity.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Extensions.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Extensions.Design.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Extensions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Extensions.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Mobile.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Mobile.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.RegularExpressions.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.RegularExpressions.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Routing.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Services.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.Services.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Web.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Controls.Ribbon.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Controls.Ribbon.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Forms.DataVisualization.Design.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Forms.DataVisualization.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Forms.DataVisualization.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Forms.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Forms.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Input.Manipulations.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Input.Manipulations.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Presentation.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Windows.Presentation.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.Activities.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.Activities.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.ComponentModel.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.ComponentModel.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.Runtime.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Workflow.Runtime.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.WorkflowServices.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.WorkflowServices.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xaml.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xaml.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xml.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xml.Linq.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xml.Linq.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xml.Serialization.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\System.Xml.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationClient.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationClient.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationClientsideProviders.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationClientsideProviders.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationProvider.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationProvider.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationTypes.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\UIAutomationTypes.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\WindowsBase.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\WindowsBase.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\WindowsFormsIntegration.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\WindowsFormsIntegration.xml" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\XamlBuildTask.dll" />
+    <Content Include="packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\.NETFramework\v4.8\XamlBuildTask.xml" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net462\OxyPlot.dll" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net462\OxyPlot.xml" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net6.0\OxyPlot.dll" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net6.0\OxyPlot.xml" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net8.0\OxyPlot.dll" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\net8.0\OxyPlot.xml" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\netstandard2.0\OxyPlot.dll" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\lib\netstandard2.0\OxyPlot.xml" />
+    <Content Include="packages\OxyPlot.Core.2.2.0\OxyPlot_128.png" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net462\OxyPlot.WindowsForms.dll" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net462\OxyPlot.WindowsForms.xml" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net6.0-windows7.0\OxyPlot.WindowsForms.dll" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net6.0-windows7.0\OxyPlot.WindowsForms.xml" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net8.0-windows7.0\OxyPlot.WindowsForms.dll" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\lib\net8.0-windows7.0\OxyPlot.WindowsForms.xml" />
+    <Content Include="packages\OxyPlot.WindowsForms.2.2.0\OxyPlot_128.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 et x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets" Condition="Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Ce projet fait référence à des packages NuGet qui sont manquants sur cet ordinateur. Utilisez l'option de restauration des packages NuGet pour les télécharger. Pour plus d'informations, consultez http://go.microsoft.com/fwlink/?LinkID=322105. Le fichier manquant est : {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.2\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets'))" />
+  </Target>
+</Project>
